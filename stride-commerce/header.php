@@ -37,7 +37,7 @@ if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_
 
 	<?php get_template_part( 'template-parts/header/announcement-bar' ); ?>
 
-	<header id="masthead" class="site-header sticky top-0 z-40 w-full transition-colors duration ease-emphasized" data-transparent="<?php echo is_front_page() ? 'true' : 'false'; ?>">
+	<header id="masthead" class="site-header sticky top-0 z-40 w-full transition-colors duration-base ease-emphasized" data-transparent="<?php echo is_front_page() ? 'true' : 'false'; ?>">
 		<div class="stride-container flex h-20 items-center justify-between gap-4 lg:gap-8">
 
 			<?php get_template_part( 'template-parts/header/site-branding' ); ?>

@@ -23,7 +23,7 @@ class Stride_Nav_Walker extends Walker_Nav_Menu {
 		$indent = str_repeat( "\t", $depth );
 		$is_top = 0 === $depth;
 		$classes = $is_top
-			? 'sub-menu absolute left-0 top-full z-30 mt-3 min-w-[240px] rounded-md bg-white p-2 shadow-lg ring-1 ring-inset ring-ink-900/5 opacity-0 invisible translate-y-1 transition-all duration ease-emphasized group-hover:opacity-100 group-hover:visible group-hover:translate-y-0'
+			? 'sub-menu absolute left-0 top-full z-30 mt-3 min-w-[240px] rounded-md bg-white p-2 shadow-lg ring-1 ring-inset ring-ink-900/5 opacity-0 invisible translate-y-1 transition-all duration-base ease-emphasized group-hover:opacity-100 group-hover:visible group-hover:translate-y-0'
 			: 'sub-menu pl-4';
 		$output .= "\n$indent<ul class=\"$classes\">\n";
 	}

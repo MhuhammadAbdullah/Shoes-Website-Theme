@@ -42,7 +42,7 @@ $in_wishlist    = class_exists( 'Stride_Wishlist' ) && in_array( $product->get_i
 			<?php endif; ?>
 		</div>
 
-		<div class="absolute right-3 top-3 flex flex-col gap-2 opacity-0 transition-opacity duration group-hover:opacity-100">
+		<div class="absolute right-3 top-3 flex flex-col gap-2 opacity-0 transition-opacity duration-base group-hover:opacity-100">
 			<button type="button" class="btn-icon h-9 w-9 bg-white/95 stride-wishlist-toggle<?php echo $in_wishlist ? ' is-active text-accent' : ''; ?>" data-product-id="<?php echo esc_attr( $product->get_id() ); ?>" aria-pressed="<?php echo $in_wishlist ? 'true' : 'false'; ?>">
 				<span class="sr-only"><?php esc_html_e( 'Add to wishlist', 'stride-commerce' ); ?></span>
 				<svg class="h-4 w-4" viewBox="0 0 20 20" fill="<?php echo $in_wishlist ? 'currentColor' : 'none'; ?>" aria-hidden="true"><path d="M10 17s-6.5-4-6.5-8.6C3.5 5.4 5.6 3.5 8 3.5c1 0 2 .4 2.7 1.2C11.4 3.9 12.4 3.5 13.4 3.5c2.4 0 4.5 1.9 4.5 4.9 0 4.6-6.5 8.6-6.5 8.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
