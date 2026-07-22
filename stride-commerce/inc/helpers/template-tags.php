@@ -179,3 +179,53 @@ function stride_pagination_arrow( $dir ) {
 function stride_is_shop_context() {
 	return function_exists( 'is_shop' ) && ( is_shop() || is_product_category() || is_product_tag() );
 }
+
+/**
+ * Custom comment markup for wp_list_comments() — Tailwind-styled, threaded.
+ *
+ * @param WP_Comment $comment Comment object.
+ * @param array      $args    wp_list_comments() args.
+ * @param int        $depth   Nesting depth.
+ */
+function stride_comment_markup( $comment, $args, $depth ) {
+	$tag = ( 'div' === $args['style'] ) ? 'div' : 'li';
+	?>
+	<<?php echo esc_html( $tag ); ?> <?php comment_class( 'stride-card p-5' ); ?> id="comment-<?php comment_ID(); ?>">
+		<div class="flex items-start gap-3">
+			<?php echo get_avatar( $comment, 44, '', '', array( 'class' => 'rounded-full shrink-0' ) ); ?>
+			<div class="flex-1">
+				<div class="flex flex-wrap items-baseline gap-2">
+					<span class="font-semibold text-ink-900"><?php echo get_comment_author_link(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+					<time class="text-xs text-ink-300" datetime="<?php comment_time( DATE_W3C ); ?>">
+						<a href="<?php echo esc_url( get_comment_link( $comment ) ); ?>" class="hover:text-primary-700">
+							<?php comment_date(); ?>
+						</a>
+					</time>
+				</div>
+
+				<?php if ( '0' === $comment->comment_approved ) : ?>
+					<p class="mt-2 text-sm italic text-warning"><?php esc_html_e( 'Your comment is awaiting moderation.', 'stride-commerce' ); ?></p>
+				<?php endif; ?>
+
+				<div class="comment-text mt-2 text-sm text-ink-700">
+					<?php comment_text(); ?>
+				</div>
+
+				<?php
+				comment_reply_link(
+					array_merge(
+						$args,
+						array(
+							'reply_text' => __( 'Reply', 'stride-commerce' ),
+							'depth'      => $depth,
+							'max_depth'  => $args['max_depth'],
+							'before'     => '<div class="mt-2 text-xs font-semibold [&_a]:text-primary-700 [&_a]:hover:underline">',
+							'after'      => '</div>',
+						)
+					)
+				);
+				?>
+			</div>
+		</div>
+	<?php
+}
