@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stride Commerce — Static Preview Index</title>
+<style>
+	body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f6f4ef; color: #12140f; margin: 0; padding: 48px 24px; }
+	.wrap { max-width: 860px; margin: 0 auto; }
+	h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+	p.lead { color: #585d51; margin-top: 0; margin-bottom: 2rem; }
+	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+	a.card { display: block; background: #fff; border-radius: 12px; padding: 18px 20px; text-decoration: none; color: #12140f; box-shadow: 0 2px 8px rgba(18,20,15,0.06); border: 1px solid rgba(18,20,15,0.06); }
+	a.card:hover { box-shadow: 0 8px 24px rgba(18,20,15,0.1); }
+	a.card .tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #8f5e2c; margin-bottom: 6px; }
+	a.card .name { font-weight: 700; font-size: 1rem; }
+	.note { margin-top: 2.5rem; padding: 16px 20px; background: #fff; border-radius: 12px; border-left: 4px solid #8f5e2c; font-size: 14px; color: #31352c; }
+</style>
+</head>
+<body>
+<div class="wrap">
+	<h1>Stride Commerce — Static Preview</h1>
+	<p class="lead">Rendered by executing the theme's real PHP templates against mock content. See VISUAL_REVIEW.md (one level up) for what's fully real vs. approximated.</p>
+
+	<div class="grid">
+		<a class="card" href="home.html"><span class="tag">Real template</span><div class="name">Home Page</div></a>
+		<a class="card" href="shop.html"><span class="tag">Real template</span><div class="name">Shop Page</div></a>
+		<a class="card" href="product-category.html"><span class="tag">Real template</span><div class="name">Product Category</div></a>
+		<a class="card" href="single-product.html"><span class="tag">Partial approximation</span><div class="name">Single Product</div></a>
+		<a class="card" href="cart.html"><span class="tag">Approximated</span><div class="name">Cart</div></a>
+		<a class="card" href="checkout.html"><span class="tag">Approximated</span><div class="name">Checkout</div></a>
+		<a class="card" href="my-account.html"><span class="tag">Approximated</span><div class="name">My Account</div></a>
+		<a class="card" href="blog-archive.html"><span class="tag">Real template</span><div class="name">Blog Archive</div></a>
+		<a class="card" href="single-post.html"><span class="tag">Real template</span><div class="name">Single Blog Post</div></a>
+		<a class="card" href="contact.html"><span class="tag">Real template</span><div class="name">Contact Page</div></a>
+	</div>
+
+	<p class="note">This folder is a self-contained static preview — open any file directly in a browser. It is <strong>not</strong> the installable theme; the theme package is in <code>../stride-commerce/</code>.</p>
+</div>
+</body>
+</html>

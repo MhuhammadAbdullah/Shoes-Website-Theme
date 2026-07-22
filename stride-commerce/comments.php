@@ -55,11 +55,11 @@ if ( post_password_required() ) {
 
 	<?php endif; ?>
 
-	<?php if ( ! comments_open() && get_comments_number() ) : ?>
+	<?php if ( comments_open() ) : ?>
+		<div class="mt-8">
+			<?php comment_form(); ?>
+		</div>
+	<?php elseif ( get_comments_number() ) : ?>
 		<p class="mt-6 text-sm text-ink-500"><?php esc_html_e( 'Comments are closed.', 'stride-commerce' ); ?></p>
 	<?php endif; ?>
-
-	<div class="mt-8">
-		<?php comment_form(); ?>
-	</div>
 </div>

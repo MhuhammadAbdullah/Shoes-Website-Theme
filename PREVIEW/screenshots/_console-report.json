@@ -1,0 +1,49 @@
+{
+  "home": [
+    "requestfailed: https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap (net::ERR_CONNECTION_RESET)",
+    "console.error: Failed to load resource: net::ERR_CONNECTION_RESET"
+  ],
+  "shop": [
+    "requestfailed: https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap (net::ERR_CONNECTION_RESET)",
+    "console.error: Failed to load resource: net::ERR_CONNECTION_RESET"
+  ],
+  "single-product": [
+    "requestfailed: https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap (net::ERR_CONNECTION_RESET)",
+    "console.error: Failed to load resource: net::ERR_CONNECTION_RESET"
+  ],
+  "product-category": [
+    "requestfailed: https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap (net::ERR_CONNECTION_RESET)",
+    "console.error: Failed to load resource: net::ERR_CONNECTION_RESET"
+  ],
+  "cart": [
+    "requestfailed: https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap (net::ERR_CONNECTION_RESET)",
+    "console.error: Failed to load resource: net::ERR_CONNECTION_RESET"
+  ],
+  "checkout": [
+    "requestfailed: https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap (net::ERR_CONNECTION_RESET)",
+    "console.error: Failed to load resource: net::ERR_CONNECTION_RESET"
+  ],
+  "my-account": [
+    "requestfailed: https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap (net::ERR_CONNECTION_RESET)",
+    "console.error: Failed to load resource: net::ERR_CONNECTION_RESET"
+  ],
+  "blog-archive": [
+    "requestfailed: https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap (net::ERR_CONNECTION_RESET)",
+    "console.error: Failed to load resource: net::ERR_CONNECTION_RESET"
+  ],
+  "single-post": [
+    "requestfailed: https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap (net::ERR_CONNECTION_RESET)",
+    "console.error: Failed to load resource: net::ERR_CONNECTION_RESET"
+  ],
+  "contact": [
+    "requestfailed: https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap (net::ERR_CONNECTION_RESET)",
+    "console.error: Failed to load resource: net::ERR_CONNECTION_RESET"
+  ],
+  "home-mobile": [
+    "console.error: Failed to load resource: net::ERR_CONNECTION_RESET"
+  ],
+  "home-tablet": [
+    "console.error: Failed to load resource: net::ERR_CONNECTION_RESET"
+  ],
+  "home-mobile-menu-open": []
+}
