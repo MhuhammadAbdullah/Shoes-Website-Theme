@@ -134,22 +134,6 @@ function stride_render_stars( $rating = 5 ) {
 }
 
 /**
- * Inline SVG icon sprite loader — keeps markup free of external icon-font
- * requests. Icons live in assets/images/icons/{name}.svg.
- *
- * @param string $name  Icon file name (no extension).
- * @param string $class Additional CSS classes.
- */
-function stride_icon( $name, $class = 'h-5 w-5' ) {
-	$path = STRIDE_DIR . '/assets/images/icons/' . sanitize_file_name( $name ) . '.svg';
-	if ( ! file_exists( $path ) ) {
-		return;
-	}
-	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted theme-bundled SVGs only.
-	echo '<span class="stride-icon inline-flex ' . esc_attr( $class ) . '" aria-hidden="true">' . file_get_contents( $path ) . '</span>';
-}
-
-/**
  * Numbered pagination (used on archive/blog/shop templates).
  */
 function stride_pagination() {

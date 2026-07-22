@@ -22,6 +22,7 @@ get_header();
 		<?php stride_breadcrumbs(); ?>
 
 		<?php if ( function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ) ) : ?>
+			<h1 class="stride-section-heading mt-4 text-3xl sm:text-4xl"><?php woocommerce_page_title(); ?></h1>
 			<div class="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[1fr,3fr]">
 				<aside class="widget-area">
 					<?php get_sidebar( 'shop' ); ?>

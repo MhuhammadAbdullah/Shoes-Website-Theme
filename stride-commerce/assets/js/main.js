@@ -101,18 +101,6 @@ function initSwipers() {
 			},
 		} );
 	}
-
-	const galleryEl = document.querySelector( '.stride-product-gallery-swiper' );
-	if ( galleryEl ) {
-		new window.Swiper( galleryEl, {
-			slidesPerView: 1,
-			spaceBetween: 12,
-			navigation: {
-				nextEl: '.stride-gallery-next',
-				prevEl: '.stride-gallery-prev',
-			},
-		} );
-	}
 }
 
 /* ------------------------------------------------------------------ */

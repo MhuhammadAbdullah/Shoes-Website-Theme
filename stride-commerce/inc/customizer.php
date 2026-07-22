@@ -20,7 +20,7 @@ function stride_customizer_defaults() {
 	return array(
 		'color_primary'         => '#16241f',
 		'color_secondary'       => '#5c6b62',
-		'color_accent'          => '#c98a4b',
+		'color_accent'          => '#8f5e2c',
 		'color_success'         => '#2f7a4d',
 		'color_warning'         => '#c94b2b',
 		'color_surface'         => '#f6f4ef',
@@ -409,22 +409,49 @@ add_action( 'customize_register', 'stride_customize_register' );
  * stylesheet (theme + Elementor) can reference `var(--stride-color-primary)`.
  */
 function stride_customizer_css_vars() {
-	$vars = array(
-		'--stride-color-primary'   => stride_get_option( 'color_primary' ),
-		'--stride-color-secondary' => stride_get_option( 'color_secondary' ),
-		'--stride-color-accent'    => stride_get_option( 'color_accent' ),
-		'--stride-color-success'   => stride_get_option( 'color_success' ),
-		'--stride-color-warning'   => stride_get_option( 'color_warning' ),
-		'--stride-color-surface'   => stride_get_option( 'color_surface' ),
-		'--stride-font-body'       => "'" . stride_get_option( 'body_font' ) . "', sans-serif",
-		'--stride-font-heading'    => "'" . stride_get_option( 'heading_font' ) . "', sans-serif",
+	$color_props = array(
+		'--stride-color-primary'   => 'color_primary',
+		'--stride-color-secondary' => 'color_secondary',
+		'--stride-color-accent'    => 'color_accent',
+		'--stride-color-success'   => 'color_success',
+		'--stride-color-warning'   => 'color_warning',
+		'--stride-color-surface'   => 'color_surface',
 	);
 
-	echo '<style id="stride-customizer-vars">:root{';
-	foreach ( $vars as $prop => $value ) {
-		echo esc_html( $prop ) . ':' . esc_html( $value ) . ';';
+	$font_props = array(
+		'--stride-font-body'    => 'body_font',
+		'--stride-font-heading' => 'heading_font',
+	);
+
+	$declarations = '';
+
+	foreach ( $color_props as $prop => $option_key ) {
+		// Re-validate at output time: <style> is an HTML "raw text" element,
+		// so esc_html()/esc_attr() would HTML-entity-encode characters like
+		// quotes without the browser ever decoding them back — sanitize for
+		// CSS validity instead, not for HTML context.
+		$hex = sanitize_hex_color( stride_get_option( $option_key ) );
+		if ( $hex ) {
+			$declarations .= $prop . ':' . $hex . ';';
+		}
 	}
-	echo '}</style>' . "\n";
+
+	foreach ( $font_props as $prop => $option_key ) {
+		// Font family names only need letters, numbers, spaces and hyphens;
+		// strip anything else so no stray value can break out of the
+		// declaration (e.g. quotes, semicolons, braces).
+		$font_name = preg_replace( '/[^A-Za-z0-9\s\-]/', '', (string) stride_get_option( $option_key ) );
+		$font_name = trim( $font_name );
+		if ( $font_name ) {
+			$declarations .= $prop . ":'" . $font_name . "', sans-serif;";
+		}
+	}
+
+	if ( ! $declarations ) {
+		return;
+	}
+
+	echo '<style id="stride-customizer-vars">:root{' . $declarations . '}</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $declarations is built exclusively from sanitize_hex_color() output and a whitelist-filtered font name, not raw user HTML.
 }
 add_action( 'wp_head', 'stride_customizer_css_vars', 20 );
 

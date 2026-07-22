@@ -27,7 +27,7 @@ add_action( 'woocommerce_before_main_content', 'stride_woocommerce_wrapper_start
 add_action( 'woocommerce_after_main_content', 'stride_woocommerce_wrapper_end', 10 );
 
 function stride_woocommerce_wrapper_start() {
-	echo '<div class="woocommerce-content">';
+	echo '<div class="woocommerce woocommerce-content">';
 }
 function stride_woocommerce_wrapper_end() {
 	echo '</div>';
@@ -61,12 +61,12 @@ function stride_shop_toolbar() {
 remove_action( 'woocommerce_before_shop_loop', 'woocommerce_output_all_notices', 10 );
 add_action( 'woocommerce_before_shop_loop', 'woocommerce_output_all_notices', 5 );
 
-function stride_product_loop_start( $needs_wrapper = true ) {
+function stride_product_loop_start( $html = '' ) {
 	return '<div class="products grid grid-cols-2 gap-5 sm:grid-cols-3 xl:grid-cols-4">';
 }
 add_filter( 'woocommerce_product_loop_start', 'stride_product_loop_start' );
 
-function stride_product_loop_end( $needs_wrapper = true ) {
+function stride_product_loop_end( $html = '' ) {
 	return '</div>';
 }
 add_filter( 'woocommerce_product_loop_end', 'stride_product_loop_end' );
@@ -165,23 +165,6 @@ function stride_cart_count_fragment( $fragments ) {
 	return $fragments;
 }
 add_filter( 'woocommerce_add_to_cart_fragments', 'stride_cart_count_fragment' );
-
-/**
- * Body classes: flag the mini-cart drawer template as loaded so JS knows
- * to bind the "open cart" listener.
- */
-add_filter(
-	'body_class',
-	function ( $classes ) {
-		if ( function_exists( 'is_cart' ) && is_cart() ) {
-			$classes[] = 'is-cart-page';
-		}
-		if ( function_exists( 'is_checkout' ) && is_checkout() ) {
-			$classes[] = 'is-checkout-page';
-		}
-		return $classes;
-	}
-);
 
 /**
  * Number of columns declared to WooCommerce core (kept for compatibility

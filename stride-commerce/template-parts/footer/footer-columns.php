@@ -63,30 +63,38 @@ $socials = array(
 
 		<div>
 			<h3 class="footer-widget-title mb-4 text-sm font-semibold uppercase tracking-wide text-white"><?php esc_html_e( 'Customer Care', 'stride-commerce' ); ?></h3>
-			<?php
-			wp_nav_menu(
-				array(
-					'theme_location' => 'footer-2',
-					'container'      => false,
-					'menu_class'     => 'space-y-2.5 text-sm text-primary-100 [&_a:hover]:text-white',
-					'fallback_cb'    => false,
-				)
-			);
-			?>
+			<?php if ( is_active_sidebar( 'footer-2' ) ) : ?>
+				<?php dynamic_sidebar( 'footer-2' ); ?>
+			<?php else : ?>
+				<?php
+				wp_nav_menu(
+					array(
+						'theme_location' => 'footer-2',
+						'container'      => false,
+						'menu_class'     => 'space-y-2.5 text-sm text-primary-100 [&_a:hover]:text-white',
+						'fallback_cb'    => false,
+					)
+				);
+				?>
+			<?php endif; ?>
 		</div>
 
 		<div>
 			<h3 class="footer-widget-title mb-4 text-sm font-semibold uppercase tracking-wide text-white"><?php esc_html_e( 'Company', 'stride-commerce' ); ?></h3>
-			<?php
-			wp_nav_menu(
-				array(
-					'theme_location' => 'footer-3',
-					'container'      => false,
-					'menu_class'     => 'space-y-2.5 text-sm text-primary-100 [&_a:hover]:text-white',
-					'fallback_cb'    => false,
-				)
-			);
-			?>
+			<?php if ( is_active_sidebar( 'footer-3' ) ) : ?>
+				<?php dynamic_sidebar( 'footer-3' ); ?>
+			<?php else : ?>
+				<?php
+				wp_nav_menu(
+					array(
+						'theme_location' => 'footer-3',
+						'container'      => false,
+						'menu_class'     => 'space-y-2.5 text-sm text-primary-100 [&_a:hover]:text-white',
+						'fallback_cb'    => false,
+					)
+				);
+				?>
+			<?php endif; ?>
 		</div>
 
 		<div>

@@ -59,9 +59,7 @@ function stride_setup() {
 
 	// WooCommerce declaration.
 	add_theme_support( 'woocommerce' );
-	add_theme_support(
-		'wc-product-gallery-zoom'
-	);
+	add_theme_support( 'wc-product-gallery-zoom' );
 	add_theme_support( 'wc-product-gallery-lightbox' );
 	add_theme_support( 'wc-product-gallery-slider' );
 
@@ -76,7 +74,6 @@ function stride_setup() {
 			'footer-1'   => __( 'Footer — Shop', 'stride-commerce' ),
 			'footer-2'   => __( 'Footer — Customer Care', 'stride-commerce' ),
 			'footer-3'   => __( 'Footer — Company', 'stride-commerce' ),
-			'account'    => __( 'My Account Menu', 'stride-commerce' ),
 		)
 	);
 }
@@ -118,7 +115,7 @@ function stride_widgets_init() {
 		)
 	);
 
-	for ( $i = 1; $i <= 4; $i++ ) {
+	for ( $i = 1; $i <= 3; $i++ ) {
 		register_sidebar(
 			array(
 				'name'          => sprintf(
@@ -127,7 +124,7 @@ function stride_widgets_init() {
 					$i
 				),
 				'id'            => 'footer-' . $i,
-				'description'   => __( 'Optional widget-driven footer column (falls back to theme defaults if empty).', 'stride-commerce' ),
+				'description'   => __( 'Optional widget-driven footer column (falls back to the matching footer nav menu if empty).', 'stride-commerce' ),
 				'before_widget' => '<div id="%1$s" class="widget footer-widget %2$s">',
 				'after_widget'  => '</div>',
 				'before_title'  => '<h3 class="footer-widget-title">',

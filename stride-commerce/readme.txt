@@ -21,7 +21,7 @@ Stride Commerce is a from-scratch custom WordPress theme designed for modern eco
 * Complete WooCommerce integration: custom shop grid, product cards with quick view & wishlist, mini-cart, related/upsell/cross-sell styling, and a wishlist page template.
 * WordPress Customizer controls for brand colors, typography, the homepage hero, the announcement bar, social links, footer content and contact info — no code required.
 * GSAP + ScrollTrigger scroll reveals and Swiper.js carousels, loaded only on the templates that use them.
-* Self-hosted Google Fonts, WebP/AVIF upload support, native lazy-loading, deferred vendor scripts, and a minified/autoprefixed production stylesheet.
+* Google Fonts loaded with `preconnect` resource hints, WebP/AVIF upload support, native lazy-loading, deferred vendor scripts, and a minified/autoprefixed production stylesheet.
 * No jQuery in the front end (WordPress core jQuery is only loaded where WordPress/WooCommerce/Elementor themselves require it), no Bootstrap, no unnecessary libraries.
 
 == Requirements ==
@@ -37,7 +37,7 @@ Stride Commerce is a from-scratch custom WordPress theme designed for modern eco
 2. Activate **Stride Commerce** from Appearance → Themes.
 3. Install and activate **WooCommerce**, then run its setup wizard to create the Shop, Cart, Checkout and My Account pages.
 4. Go to Appearance → Customize → **Stride Theme Options** to set your logo, brand colors, fonts, homepage hero content, announcement bar, social links, and footer/contact details.
-5. Go to Appearance → Menus and assign menus to the **Primary**, **Mobile**, **Footer — Shop**, **Footer — Customer Care**, **Footer — Company**, and **My Account** locations.
+5. Go to Appearance → Menus and assign menus to the **Primary**, **Mobile**, **Footer — Shop**, **Footer — Customer Care**, and **Footer — Company** locations.
 6. (Optional, for a wishlist page) Create a new Page, set its **Page Attributes → Template** to **Wishlist**, publish it, and it will match the “Wishlist” link already in the header.
 7. (Optional, for full visual editing) Install **Elementor Pro** and build Header/Footer/Single/Archive templates from Templates → Theme Builder, and design any page — including the homepage — directly with Elementor.
 

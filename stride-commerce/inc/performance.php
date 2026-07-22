@@ -92,9 +92,9 @@ if ( ! defined( 'WP_POST_REVISIONS' ) ) {
 }
 
 /**
- * Disable the emoji release-cycle REST route + XML-RPC when unused, and
- * remove the /wp-json/ discovery link for anonymous visitors' <head> (REST
- * API itself is untouched — WooCommerce/Elementor rely on it).
+ * Disable XML-RPC pingbacks — a common source of pingback-relay abuse —
+ * while leaving XML-RPC and the REST API themselves untouched, since
+ * WooCommerce and Elementor both depend on the REST API.
  */
 function stride_disable_xmlrpc_pingback( $methods ) {
 	unset( $methods['pingback.ping'] );

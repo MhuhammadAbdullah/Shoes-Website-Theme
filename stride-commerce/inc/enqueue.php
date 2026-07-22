@@ -2,11 +2,10 @@
 /**
  * Asset registration & enqueueing.
  *
- * Ships a compiled, production Tailwind stylesheet (assets/css/app.css) plus
- * a small hand-written critical CSS file inlined in <head> for the hero/header
- * so first paint never waits on a render-blocking stylesheet. GSAP and
- * Swiper are loaded from the theme's own /assets vendor copies (no CDN
- * dependency, no jQuery) and only enqueued on templates that use them.
+ * Ships a single compiled, minified, autoprefixed production stylesheet
+ * (assets/css/app.css) built from the Tailwind source. GSAP and Swiper are
+ * loaded from the theme's own /assets/vendor copies (no CDN dependency, no
+ * jQuery) and only enqueued on templates that actually use them.
  *
  * @package StrideCommerce
  */
@@ -28,7 +27,7 @@ function stride_enqueue_assets() {
 	// Parent stylesheet header (kept minimal, but still enqueued for child-theme compatibility).
 	wp_enqueue_style( 'stride-style', get_stylesheet_uri(), array( 'stride-app' ), STRIDE_VERSION );
 
-	// Vendor: Swiper (sliders — hero badges, testimonials, related products, product gallery).
+	// Vendor: Swiper (homepage best-sellers rail & testimonial carousel).
 	wp_register_style( 'swiper', STRIDE_URI . '/assets/vendor/swiper/swiper-bundle.min.css', array(), '14.0.6' );
 	wp_register_script( 'swiper', STRIDE_URI . '/assets/vendor/swiper/swiper-bundle.min.js', array(), '14.0.6', true );
 
@@ -36,8 +35,10 @@ function stride_enqueue_assets() {
 	wp_register_script( 'gsap', STRIDE_URI . '/assets/vendor/gsap/gsap.min.js', array(), '3.15.0', true );
 	wp_register_script( 'gsap-scrolltrigger', STRIDE_URI . '/assets/vendor/gsap/ScrollTrigger.min.js', array( 'gsap' ), '3.15.0', true );
 
+	// Swiper only backs the homepage's product rail and testimonial carousel —
+	// loading it elsewhere would ship an unused ~170KB library.
 	$main_deps    = array( 'gsap', 'gsap-scrolltrigger' );
-	$needs_swiper = is_front_page() || ( function_exists( 'is_product' ) && is_product() ) || is_singular( 'post' );
+	$needs_swiper = is_front_page();
 	if ( $needs_swiper ) {
 		wp_enqueue_style( 'swiper' );
 		wp_enqueue_script( 'swiper' );
@@ -88,8 +89,9 @@ function stride_block_editor_assets() {
 add_action( 'enqueue_block_editor_assets', 'stride_block_editor_assets' );
 
 /**
- * Self-hosted Google Fonts URL builder (kept filterable so a child theme or
- * Customizer setting can swap the family without touching enqueue logic).
+ * Google Fonts URL builder (kept filterable so a child theme or Customizer
+ * setting can swap the family without touching enqueue logic). Loaded from
+ * fonts.googleapis.com with preconnect hints — see stride_resource_hints().
  */
 function stride_fonts_url() {
 	$fonts = array(
