@@ -118,6 +118,7 @@ module.exports = {
 			transitionDuration: {
 				fast: '150ms',
 				DEFAULT: '250ms',
+				base: '250ms',
 				slow: '450ms',
 			},
 			transitionTimingFunction: {

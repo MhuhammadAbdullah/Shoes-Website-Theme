@@ -29,17 +29,19 @@ function stride_enqueue_assets() {
 	wp_enqueue_style( 'stride-style', get_stylesheet_uri(), array( 'stride-app' ), STRIDE_VERSION );
 
 	// Vendor: Swiper (sliders — hero badges, testimonials, related products, product gallery).
-	wp_register_style( 'swiper', STRIDE_URI . '/assets/vendor/swiper/swiper-bundle.min.css', array(), '11.1.0' );
-	wp_register_script( 'swiper', STRIDE_URI . '/assets/vendor/swiper/swiper-bundle.min.js', array(), '11.1.0', true );
+	wp_register_style( 'swiper', STRIDE_URI . '/assets/vendor/swiper/swiper-bundle.min.css', array(), '14.0.6' );
+	wp_register_script( 'swiper', STRIDE_URI . '/assets/vendor/swiper/swiper-bundle.min.js', array(), '14.0.6', true );
 
 	// Vendor: GSAP + ScrollTrigger (scroll reveals, parallax, hero entrance).
-	wp_register_script( 'gsap', STRIDE_URI . '/assets/vendor/gsap/gsap.min.js', array(), '3.12.5', true );
-	wp_register_script( 'gsap-scrolltrigger', STRIDE_URI . '/assets/vendor/gsap/ScrollTrigger.min.js', array( 'gsap' ), '3.12.5', true );
+	wp_register_script( 'gsap', STRIDE_URI . '/assets/vendor/gsap/gsap.min.js', array(), '3.15.0', true );
+	wp_register_script( 'gsap-scrolltrigger', STRIDE_URI . '/assets/vendor/gsap/ScrollTrigger.min.js', array( 'gsap' ), '3.15.0', true );
 
+	$main_deps    = array( 'gsap', 'gsap-scrolltrigger' );
 	$needs_swiper = is_front_page() || ( function_exists( 'is_product' ) && is_product() ) || is_singular( 'post' );
 	if ( $needs_swiper ) {
 		wp_enqueue_style( 'swiper' );
 		wp_enqueue_script( 'swiper' );
+		$main_deps[] = 'swiper';
 	}
 
 	wp_enqueue_script( 'gsap' );
@@ -49,7 +51,7 @@ function stride_enqueue_assets() {
 	wp_enqueue_script(
 		'stride-main',
 		STRIDE_URI . '/assets/js/main.js',
-		array( 'gsap', 'gsap-scrolltrigger' ),
+		$main_deps,
 		STRIDE_VERSION,
 		true
 	);
