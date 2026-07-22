@@ -1,0 +1,38 @@
+/*
+Theme Name: Stride Commerce
+Theme URI: https://github.com/mhuhammadabdullah/shoes-website-theme
+Author: Stride Commerce Team
+Author URI: https://github.com/mhuhammadabdullah
+Description: A premium, performance-first WordPress ecommerce theme built for footwear & lifestyle brands. Fully compatible with WooCommerce and Elementor Pro, with a complete design system, GSAP-powered motion, and an accessible, SEO-ready markup foundation.
+Version: 1.0.0
+Requires at least: 6.4
+Tested up to: 6.6
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: LICENSE
+Text Domain: stride-commerce
+Domain Path: /languages
+Tags: e-commerce, custom-menu, custom-logo, featured-images, threaded-comments, translation-ready, wide-blocks, block-styles, footer-widgets, full-site-editing
+
+Stride Commerce is a from-scratch WordPress theme. It is not based on _s or any
+other starter theme. All CSS custom properties, utility classes and compiled
+Tailwind output live in assets/css/. This file only carries the required theme
+header block plus a minimal safety net so the site remains legible even if the
+compiled stylesheet fails to enqueue.
+*/
+
+body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	color: #1a1a1a;
+	background: #ffffff;
+	line-height: 1.5;
+}
+
+a {
+	color: inherit;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
