@@ -38,6 +38,16 @@ function stride_customizer_defaults() {
 		'social_twitter'        => '',
 		'social_youtube'        => '',
 		'social_tiktok'         => '',
+		'hero_eyebrow'            => __( 'New Season Collection', 'stride-commerce' ),
+		'hero_heading'            => __( 'Engineered for every stride you take', 'stride-commerce' ),
+		'hero_subheading'         => __( 'Premium footwear built with adaptive cushioning, breathable materials, and a fit tuned for real movement — from morning runs to late-night city walks.', 'stride-commerce' ),
+		'hero_cta_primary_text'   => __( 'Shop Collection', 'stride-commerce' ),
+		'hero_cta_primary_url'    => '',
+		'hero_cta_secondary_text' => __( 'Explore Technology', 'stride-commerce' ),
+		'hero_cta_secondary_url'  => '',
+		'hero_image'              => '',
+		'hero_stat_rating'        => '4.9',
+		'hero_stat_customers'     => __( '10,000+ happy customers', 'stride-commerce' ),
 		'copyright_text'        => sprintf(
 			/* translators: %s: current year. */
 			__( '© %s Stride Commerce. All rights reserved.', 'stride-commerce' ),
@@ -329,6 +339,66 @@ function stride_customize_register( $wp_customize ) {
 			'type'    => 'text',
 			'label'   => __( 'Copyright Line', 'stride-commerce' ),
 			'section' => 'stride_footer',
+		)
+	);
+
+	/* ---- Section: Homepage Hero ---- */
+	$wp_customize->add_section(
+		'stride_hero',
+		array(
+			'title'       => __( 'Homepage Hero', 'stride-commerce' ),
+			'panel'       => 'stride_theme_options',
+			'description' => __( 'Used only when the homepage is not built with Elementor.', 'stride-commerce' ),
+		)
+	);
+
+	$hero_text_fields = array(
+		'hero_eyebrow'            => array( 'text', __( 'Eyebrow Badge', 'stride-commerce' ) ),
+		'hero_heading'            => array( 'text', __( 'Headline', 'stride-commerce' ) ),
+		'hero_subheading'         => array( 'textarea', __( 'Supporting Text', 'stride-commerce' ) ),
+		'hero_cta_primary_text'   => array( 'text', __( 'Primary Button Text', 'stride-commerce' ) ),
+		'hero_cta_primary_url'    => array( 'url', __( 'Primary Button Link', 'stride-commerce' ) ),
+		'hero_cta_secondary_text' => array( 'text', __( 'Secondary Button Text', 'stride-commerce' ) ),
+		'hero_cta_secondary_url'  => array( 'url', __( 'Secondary Button Link', 'stride-commerce' ) ),
+		'hero_stat_rating'        => array( 'text', __( 'Stat: Rating (e.g. 4.9)', 'stride-commerce' ) ),
+		'hero_stat_customers'     => array( 'text', __( 'Stat: Customer Label', 'stride-commerce' ) ),
+	);
+	foreach ( $hero_text_fields as $key => $field ) {
+		list( $type, $label ) = $field;
+		$sanitize = 'url' === $type ? 'esc_url_raw' : ( 'textarea' === $type ? 'sanitize_textarea_field' : 'sanitize_text_field' );
+		$wp_customize->add_setting(
+			'stride_' . $key,
+			array(
+				'default'           => $defaults[ $key ],
+				'sanitize_callback' => $sanitize,
+			)
+		);
+		$wp_customize->add_control(
+			'stride_' . $key,
+			array(
+				'type'    => $type,
+				'label'   => $label,
+				'section' => 'stride_hero',
+			)
+		);
+	}
+
+	$wp_customize->add_setting(
+		'stride_hero_image',
+		array(
+			'default'           => $defaults['hero_image'],
+			'sanitize_callback' => 'absint',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Media_Control(
+			$wp_customize,
+			'stride_hero_image',
+			array(
+				'label'     => __( 'Hero Image', 'stride-commerce' ),
+				'section'   => 'stride_hero',
+				'mime_type' => 'image',
+			)
 		)
 	);
 }
