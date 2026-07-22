@@ -125,4 +125,3 @@ function stride_script_module_attribute( $tag, $handle ) {
 	return $tag;
 }
 add_filter( 'script_loader_tag', 'stride_script_module_attribute', 10, 2 );
-</content>

@@ -1,0 +1,19 @@
+{
+  "name": "stride-commerce",
+  "version": "1.0.0",
+  "description": "Design-system build pipeline for the Stride Commerce WordPress theme (Tailwind CSS compiled to assets/css/app.css).",
+  "private": true,
+  "scripts": {
+    "build:css": "postcss assets/css/tailwind-src.css -o assets/css/app.css",
+    "watch:css": "postcss assets/css/tailwind-src.css -o assets/css/app.css --watch",
+    "build": "npm run build:css"
+  },
+  "license": "GPL-2.0-or-later",
+  "devDependencies": {
+    "autoprefixer": "^10.5.4",
+    "cssnano": "^8.0.2",
+    "postcss": "^8.5.21",
+    "postcss-cli": "^11.0.1",
+    "tailwindcss": "^3.4.19"
+  }
+}

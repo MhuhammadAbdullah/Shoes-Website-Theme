@@ -371,4 +371,3 @@ function stride_customize_preview_js() {
 	);
 }
 add_action( 'customize_preview_init', 'stride_customize_preview_js' );
-</content>

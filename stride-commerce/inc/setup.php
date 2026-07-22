@@ -166,4 +166,3 @@ function stride_fallback_primary_menu() {
 	);
 	echo '</ul>';
 }
-</content>

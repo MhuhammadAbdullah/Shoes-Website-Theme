@@ -84,4 +84,3 @@ require STRIDE_DIR . '/inc/performance.php';
  * Ajax endpoints (wishlist, quick view, mini cart, newsletter).
  */
 require STRIDE_DIR . '/inc/ajax.php';
-</content>
