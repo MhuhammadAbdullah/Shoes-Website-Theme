@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * returns false without printing anything, and we fall back to the
  * theme's own header below.
  */
-if ( ! did_action( 'elementor/loaded' ) || ! elementor_theme_do_location( 'header' ) ) :
+if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_location( 'header' ) ) :
 	?>
 
 	<?php get_template_part( 'template-parts/header/announcement-bar' ); ?>

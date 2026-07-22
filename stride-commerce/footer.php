@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 </div><!-- #page -->
 
-<?php if ( ! did_action( 'elementor/loaded' ) || ! elementor_theme_do_location( 'footer' ) ) : ?>
+<?php if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_location( 'footer' ) ) : ?>
 
 	<footer id="colophon" class="site-footer bg-primary-800 text-white">
 		<?php get_template_part( 'template-parts/footer/footer-newsletter' ); ?>

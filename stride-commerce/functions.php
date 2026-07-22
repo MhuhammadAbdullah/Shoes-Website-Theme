@@ -61,19 +61,13 @@ if ( class_exists( 'WooCommerce' ) ) {
 
 /**
  * Elementor & Elementor Pro compatibility layer — only loaded when present.
+ * By the time functions.php runs, all plugins (including Elementor) have
+ * already been loaded, so this check is reliable without a plugins_loaded
+ * hook.
  */
 if ( did_action( 'elementor/loaded' ) || class_exists( 'Elementor\Plugin' ) ) {
 	require STRIDE_DIR . '/inc/elementor/elementor-compat.php';
 }
-add_action(
-	'plugins_loaded',
-	function () {
-		if ( ( did_action( 'elementor/loaded' ) || class_exists( 'Elementor\Plugin' ) ) && ! function_exists( 'stride_elementor_register_locations' ) ) {
-			require STRIDE_DIR . '/inc/elementor/elementor-compat.php';
-		}
-	},
-	1
-);
 
 /**
  * Performance: lazy loading tweaks, WebP support, script/style optimization.

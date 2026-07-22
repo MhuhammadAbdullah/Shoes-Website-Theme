@@ -14,6 +14,9 @@ get_header();
 ?>
 
 <main id="primary" class="site-main stride-section">
+<?php if ( function_exists( 'elementor_theme_do_location' ) && elementor_theme_do_location( 'archive' ) ) : ?>
+	<?php // Elementor Pro "Archive" Theme Builder template took over above. ?>
+<?php else : ?>
 	<div class="stride-container">
 		<?php stride_breadcrumbs(); ?>
 
@@ -49,6 +52,7 @@ get_header();
 			</aside>
 		</div>
 	</div>
+<?php endif; ?>
 </main>
 
 <?php
